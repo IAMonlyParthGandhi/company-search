@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company search</title>
+    <meta name="description" content="Find a company by name, old name or company number, even with a spelling mistake." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='3'><circle cx='10' cy='10' r='7'/><path d='M15 15l7 7'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="page">
+        <h1>Find the right company, even if you can’t spell it.</h1>
+        <p>Search 600 companies by name, old name or company number.</p>
+
+        <form id="form" role="search">
+          <label for="search" class="hidden-label">Company name, old name or company number</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Name, old name or number"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+        </form>
+
+        <p class="examples">
+          Try
+          <button type="button" data-example="blupeak textils">blupeak textils</button>
+          <button type="button" data-example="Harbourly Electricals">Harbourly Electricals</button>
+          <button type="button" data-example="100685">100685</button>
+        </p>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="filters">
+        <div>
+          <label for="state">State</label>
+          <select id="state"></select>
+        </div>
+        <div>
+          <label for="status">Status</label>
+          <select id="status"></select>
+        </div>
+        <button id="clear-filters" type="button" hidden>Clear filters</button>
+      </div>
+
+      <div class="toolbar">
+        <p id="summary" role="status">Loading companies…</p>
+        <div class="downloads">
+          <button id="download-results" type="button" disabled>Download results</button>
+          <a href="companies.csv" download="companies.csv">Download all 600</a>
+        </div>
+      </div>
+      <p id="long-note" hidden>That is very long, so only the first 100 characters were searched.</p>
+
+      <div id="results"></div>
+      <button id="show-more" type="button" hidden>Show more</button>
+    </main>
+
+    <footer>
+      <p class="page">This is a demo. All 600 companies are made up, and none of this is official company data.</p>
+    </footer>
+  </body>
+</html>

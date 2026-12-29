@@ -1,0 +1,1 @@
+exclude: [ai-chats, tests, README.md, package.json]
